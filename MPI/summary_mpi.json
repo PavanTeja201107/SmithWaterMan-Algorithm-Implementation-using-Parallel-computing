@@ -1,0 +1,11 @@
+{
+	"Efficiency_%" : 147.18365727885759,
+	"Gap_Penalty" : -2,
+	"Match_Score" : 2,
+	"Mismatch_Penalty" : -1,
+	"Parallel_ms" : 7.5629999999999997,
+	"Sequence1" : "AGTACGCA",
+	"Sequence2" : "TATGC",
+	"Sequential_ms" : 44.526000000000003,
+	"Speedup" : 5.8873462911543042
+}

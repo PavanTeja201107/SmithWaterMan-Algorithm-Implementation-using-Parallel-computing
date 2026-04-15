@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smith-Waterman Alignment Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bg-particles">
+        <div class="particle"
+            style="width: 400px; height: 400px; background: radial-gradient(circle, #ddd6fe 0%, transparent 70%); top: -100px; left: -100px; animation-delay: 0s;">
+        </div>
+        <div class="particle"
+            style="width: 300px; height: 300px; background: radial-gradient(circle, #bfdbfe 0%, transparent 70%); bottom: -50px; right: -50px; animation-delay: 8s;">
+        </div>
+        <div class="particle"
+            style="width: 250px; height: 250px; background: radial-gradient(circle, #fce7f3 0%, transparent 70%); top: 50%; right: 10%; animation-delay: 15s;">
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <h1>Smith-Waterman Alignment Visualizer</h1>
+                <div class="demo-buttons">
+                    <button id="example1" class="btn btn-ghost">GCT ↔ ATGCT</button>
+                    <button id="example2" class="btn btn-ghost">AGTACGCA ↔ TATGC</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="card">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Sequence 1</label>
+                        <input id="seqA" placeholder="e.g., AGTACGCA" />
+                    </div>
+                    <div class="input-group">
+                        <label>Sequence 2</label>
+                        <input id="seqB" placeholder="e.g., TATGC" />
+                    </div>
+                    <div class="input-group">
+                        <label>Match Score</label>
+                        <input id="match" type="number" value="2" />
+                    </div>
+                    <div class="input-group">
+                        <label>Mismatch Penalty</label>
+                        <input id="mismatch" type="number" value="-1" />
+                    </div>
+                    <div class="input-group">
+                        <label>Gap Penalty</label>
+                        <input id="gap" type="number" value="-2" />
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="startBtn" class="btn btn-primary">Start Animation</button>
+                    <button id="flowchartBtn" class="btn btn-secondary">Flowchart</button>
+                    <button id="colabBtn" class="btn btn-secondary">Colab Links</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+                <div class="tip">
+                    <strong>Quick Start:</strong> Click a demo button above to load example sequences, then press "Start
+                    Animation" to visualize the alignment process.
+                </div>
+            </section>
+
+            <div class="visual-grid">
+                <div class="matrix-container" id="matrixContainer">
+                    <div class="empty-state">
+                        <div class="empty-state-icon"></div>
+                        <div>Click "Start Animation" to begin visualization</div>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-card">
+                        <h3>Traceback Info</h3>
+                        <div id="traceInfo" class="info-content">Waiting for alignment to start...</div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Alignment Result</h3>
+                        <div id="alignmentResult" class="alignment-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                Developed for Smith-Waterman Algorithm Visualization • 2025
+            </footer>
+        </main>
+    </div>
+
+    <!-- Flowchart Modal -->
+    <div id="flowchartModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <img src="SW_Flowchart.png" alt="Smith-Waterman Flowchart" class="modal-image">
+        </div>
+    </div>
+
+    <!-- Colab Links Modal -->
+    <div id="colabModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content colab-modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 class="modal-title">Open Notebooks in Google Colab</h2>
+
+            <table class="colab-table">
+                <thead>
+                    <tr>
+                        <th>Notebook Name</th>
+                        <th>Open in Colab</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>OpenMP Implementation</td>
+                        <td><a href="https://colab.research.google.com/drive/1KGhCs2LYri4vi3GjDo8X_ocLDsdfNAOU?usp=sharing" target="_blank"
+                                class="colab-link">Open Colab</a></td>
+                    </tr>
+                    <tr>
+                        <td>MPI Implementation</td>
+                        <td><a href="https://colab.research.google.com/drive/1IK6I4FEVfCt5eef-y5gRea02WMGC3xMZ?usp=sharing" target="_blank"
+                                class="colab-link">Open Colab</a></td>
+                    </tr>
+                    <tr>
+                        <td>MPI Visualization</td>
+                        <td><a href="https://colab.research.google.com/drive/1CtjyLfroBzvfn8wecCLAXullIaLQdRF3?usp=sharing" target="_blank"
+                                class="colab-link">Open Colab</a></td>
+                    </tr>
+                    <tr>
+                        <td>CUDA (Hardcoded Demo)</td>
+                        <td><a href="https://colab.research.google.com/drive/1SfeTAfnND8T-KQTHQcI5JRRy4jeauo_c?usp=sharing" target="_blank"
+                                class="colab-link">Open Colab</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="modal-actions">
+                <button id="copySnippetBtn" class="btn-action btn-action-green">Copy IPython Snippet</button>
+                <button id="closeColabBtn" class="btn-action btn-action-outline">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
